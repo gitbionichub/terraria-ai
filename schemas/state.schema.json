@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:terraria-ai:state:1",
+  "title": "Terraria AI Bridge State v1",
+  "description": "Частичное наблюдение мира от мода AIBridge. Не истина о мире. Все координаты абсолютные, в тайлах (1 тайл = 16 px), Y вниз. Скорость в тайлах/сек.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "run_id", "seq", "tick", "time_ms",
+    "world_id", "player_name",
+    "perception", "player", "entities", "pickups", "projectiles",
+    "tiles", "world", "events", "truncated"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "seq": { "type": "integer", "minimum": 0 },
+    "tick": { "type": "integer", "minimum": 0, "description": "Main.GameUpdateCount, uint64" },
+    "time_ms": { "type": "integer", "minimum": 0, "description": "UTC wall clock, мс; синхронизация с видео" },
+    "world_id": { "type": "string", "minLength": 1 },
+    "player_name": { "type": "string", "minLength": 1 },
+
+    "perception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["viewport_tile", "light_threshold"],
+      "properties": {
+        "viewport_tile": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "items": { "type": "number", "minimum": 0 },
+          "description": "[x0, y0, x1, y1] в тайлах"
+        },
+        "light_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pos_tile", "vel_tps", "hp", "max_hp", "mana", "max_mana",
+        "dead", "respawn_timer", "wet", "lava_wet", "breath",
+        "held_item", "inventory", "equipment", "buffs",
+        "controls_applied", "aim_tile"
+      ],
+      "properties": {
+        "pos_tile": { "$ref": "#/$defs/point" },
+        "vel_tps": { "$ref": "#/$defs/vec2" },
+        "hp": { "type": "integer", "minimum": 0 },
+        "max_hp": { "type": "integer", "minimum": 1 },
+        "mana": { "type": "integer", "minimum": 0 },
+        "max_mana": { "type": "integer", "minimum": 1 },
+        "dead": { "type": "boolean" },
+        "respawn_timer": { "type": "integer", "minimum": 0 },
+        "wet": { "type": "boolean" },
+        "lava_wet": { "type": "boolean" },
+        "breath": { "type": "integer", "minimum": 0 },
+        "held_item": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["id", "name", "damage", "use_time", "pick", "axe", "hammer"],
+          "properties": {
+            "id": { "type": "integer", "minimum": 0 },
+            "name": { "type": "string" },
+            "damage": { "type": "integer", "minimum": 0 },
+            "use_time": { "type": "integer", "minimum": 0 },
+            "pick": { "type": "integer", "minimum": 0 },
+            "axe": { "type": "integer", "minimum": 0 },
+            "hammer": { "type": "integer", "minimum": 0 }
+          },
+          "description": "null если рука пуста"
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slot", "id", "name", "stack"],
+            "properties": {
+              "slot": { "type": "integer", "minimum": 0, "maximum": 57 },
+              "id": { "type": "integer", "minimum": 0 },
+              "name": { "type": "string" },
+              "stack": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "equipment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["armor", "accessories"],
+          "properties": {
+            "armor": { "type": "array", "items": { "$ref": "#/$defs/item_ref" } },
+            "accessories": { "type": "array", "items": { "$ref": "#/$defs/item_ref" } }
+          }
+        },
+        "buffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "ticks_left"],
+            "properties": {
+              "id": { "type": "integer", "minimum": 0 },
+              "name": { "type": "string" },
+              "ticks_left": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "controls_applied": {
+          "type": "integer", "minimum": 0, "maximum": 65535,
+          "description": "Битовая маска реально применённых флагов. Раскладка фиксируется в action_contract_v1."
+        },
+        "aim_tile": { "$ref": "#/$defs/point" }
+      }
+    },
+
+    "entities": {
+      "type": "array", "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "type_id", "name", "hp", "hp_max",
+          "pos_tile", "vel_tps", "size_tile",
+          "contact_damage", "defense", "ai_style",
+          "no_gravity", "no_tile_collide", "friendly", "town_npc", "boss"
+        ],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0, "description": "whoAmI" },
+          "type_id": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string" },
+          "hp": { "type": "integer", "minimum": 0 },
+          "hp_max": { "type": "integer", "minimum": 1 },
+          "pos_tile": { "$ref": "#/$defs/point" },
+          "vel_tps": { "$ref": "#/$defs/vec2" },
+          "size_tile": { "$ref": "#/$defs/size" },
+          "contact_damage": { "type": "integer", "minimum": 0 },
+          "defense": { "type": "integer", "minimum": 0 },
+          "ai_style": { "type": "integer", "minimum": 0 },
+          "no_gravity": { "type": "boolean" },
+          "no_tile_collide": { "type": "boolean" },
+          "friendly": { "type": "boolean" },
+          "town_npc": { "type": "boolean" },
+          "boss": { "type": "boolean" }
+        }
+      }
+    },
+
+    "pickups": {
+      "type": "array", "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "item_id", "name", "stack",
+          "pos_tile", "vel_tps", "heal_life", "heal_mana", "rare", "coin_value"
+        ],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0, "description": "индекс Main.item" },
+          "item_id": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string" },
+          "stack": { "type": "integer", "minimum": 1 },
+          "pos_tile": { "$ref": "#/$defs/point" },
+          "vel_tps": { "$ref": "#/$defs/vec2" },
+          "heal_life": { "type": "integer", "minimum": 0 },
+          "heal_mana": { "type": "integer", "minimum": 0 },
+          "rare": { "type": "integer" },
+          "coin_value": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+
+    "projectiles": {
+      "type": "array", "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "type_id", "pos_tile", "vel_tps", "size_tile",
+          "damage", "hostile", "friendly", "owner"
+        ],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0 },
+          "type_id": { "type": "integer", "minimum": 0 },
+          "pos_tile": { "$ref": "#/$defs/point" },
+          "vel_tps": { "$ref": "#/$defs/vec2" },
+          "size_tile": { "$ref": "#/$defs/size" },
+          "damage": { "type": "integer", "minimum": 0 },
+          "hostile": { "type": "boolean" },
+          "friendly": { "type": "boolean" },
+          "owner": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+
+    "tiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin_tile", "w", "h", "cells_b64", "light_b64", "unknown_b64"],
+      "properties": {
+        "origin_tile": { "$ref": "#/$defs/point" },
+        "w": { "type": "integer", "minimum": 1, "maximum": 256 },
+        "h": { "type": "integer", "minimum": 1, "maximum": 256 },
+        "cells_b64": {
+          "type": "string", "contentEncoding": "base64",
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "description": "uint8 row-major, w*h байт. Биты: 0 SOLID, 1 PLATFORM, 2 LAVA, 3 WATER, 4 WALL, 5 ACTUATED, 6-7 резерв."
+        },
+        "light_b64": {
+          "type": "string", "contentEncoding": "base64",
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "description": "uint8 row-major, w*h байт, яркость 0..255"
+        },
+        "unknown_b64": {
+          "type": "string", "contentEncoding": "base64",
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "description": "битовая маска row-major, ceil(w*h/8) байт. 1 = не наблюдался."
+        }
+      }
+    },
+
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_of_day", "time_fraction", "biome", "depth",
+        "weather", "moon_phase", "hardmode", "blood_moon"
+      ],
+      "properties": {
+        "time_of_day": { "enum": ["day", "night"] },
+        "time_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "biome": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "depth": { "enum": ["surface", "underground", "cavern", "underworld"] },
+        "weather": { "type": "string" },
+        "moon_phase": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "hardmode": { "type": "boolean" },
+        "blood_moon": { "type": "boolean" }
+      }
+    },
+
+    "events": {
+      "type": "array", "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tick", "type", "data"],
+        "properties": {
+          "tick": { "type": "integer", "minimum": 0 },
+          "type": {
+            "enum": ["damage_taken", "death", "respawn", "biome_changed", "time_changed"]
+          },
+          "data": { "type": "object" }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "type": { "const": "damage_taken" },
+              "data": { "$ref": "#/$defs/event_damage" }
+            }
+          },
+          {
+            "properties": {
+              "type": { "const": "death" },
+              "data": { "$ref": "#/$defs/event_death" }
+            }
+          },
+          {
+            "properties": {
+              "type": { "const": "respawn" },
+              "data": { "$ref": "#/$defs/event_empty" }
+            }
+          },
+          {
+            "properties": {
+              "type": { "const": "biome_changed" },
+              "data": { "$ref": "#/$defs/event_biome" }
+            }
+          },
+          {
+            "properties": {
+              "type": { "const": "time_changed" },
+              "data": { "$ref": "#/$defs/event_time" }
+            }
+          }
+        ]
+      }
+    },
+
+    "truncated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "pickups", "projectiles", "events"],
+      "properties": {
+        "entities": { "type": "boolean" },
+        "pickups": { "type": "boolean" },
+        "projectiles": { "type": "boolean" },
+        "events": { "type": "boolean" }
+      }
+    }
+  },
+
+  "$defs": {
+    "point": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": 0 },
+      "description": "Абсолютные мировые координаты в тайлах, [x, y], Y вниз"
+    },
+    "vec2": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number" }
+    },
+    "size": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "item_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string" }
+      }
+    },
+    "event_damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount"],
+      "properties": {
+        "amount": { "type": "integer", "minimum": 0 },
+        "source_name": { "type": ["string", "null"] },
+        "source_type_id": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "event_death": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["damage", "source"],
+      "properties": {
+        "damage": { "type": "number" },
+        "source": { "type": "string" }
+      }
+    },
+    "event_empty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "event_biome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entered", "left"],
+      "properties": {
+        "entered": { "type": "array", "items": { "type": "string" } },
+        "left": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "event_time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["to"],
+      "properties": {
+        "to": { "enum": ["day", "night"] }
+      }
+    }
+  }
+}
