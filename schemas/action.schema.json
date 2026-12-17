@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:terraria-ai:action:1",
+  "title": "Terraria AI Bridge Action v1",
+  "description": "Команда от оркестратора к моду. Полное состояние флагов, не дельта. Транспорт, единицы и fail-safe описаны в state_contract_v1.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "seq", "based_on_tick", "type"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "seq": {
+      "type": "integer", "minimum": 0,
+      "description": "Счётчик команд, отдельный от счётчика состояний"
+    },
+    "based_on_tick": {
+      "type": "integer", "minimum": 0,
+      "description": "tick состояния, по которому принято решение. Старше 9 тиков — мод отбрасывает. Правило проверяет мод, не схема."
+    },
+    "type": { "enum": ["controls", "release_all", "ping"] },
+    "controls": {
+      "type": "integer", "minimum": 0, "maximum": 4095,
+      "description": "Битовая маска. Биты 0..11 по таблице контракта. 12..15 резерв, всегда 0."
+    },
+    "aim_tile": {
+      "oneOf": [{ "$ref": "#/$defs/point" }, { "type": "null" }],
+      "description": "Куда навести курсор, абсолютные тайлы. null — не менять."
+    },
+    "select_slot": {
+      "type": "integer", "minimum": -1, "maximum": 9,
+      "description": "Слот хотбара. -1 — не менять."
+    }
+  },
+  "oneOf": [
+    {
+      "properties": { "type": { "const": "controls" } },
+      "required": ["controls", "aim_tile", "select_slot"]
+    },
+    {
+      "properties": { "type": { "enum": ["release_all", "ping"] } },
+      "not": {
+        "anyOf": [
+          { "required": ["controls"] },
+          { "required": ["aim_tile"] },
+          { "required": ["select_slot"] }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "point": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": 0 }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": 1, "run_id": "dev-001", "seq": 12,
+      "based_on_tick": 45120, "type": "controls",
+      "controls": 18, "aim_tile": [1244.0, 889.5], "select_slot": 2
+    },
+    {
+      "schema_version": 1, "run_id": "dev-001", "seq": 13,
+      "based_on_tick": 45140, "type": "release_all"
+    }
+  ]
+}
