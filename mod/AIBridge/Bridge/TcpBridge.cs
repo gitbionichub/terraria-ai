@@ -11,7 +11,6 @@ using AIBridge.Content;
 
 namespace AIBridge.Bridge
 {
-    // Вся работа с сетью — в фоновом потоке. Игровой тик не блокируется.
     public class TcpBridge : ModSystem
     {
         private static Thread _worker;
@@ -20,6 +19,7 @@ namespace AIBridge.Bridge
 
         private static int _controls;
         private static long _commandTick;
+        private static StateSnapshot _snap;
 
         public override void OnWorldLoad()
         {
@@ -31,7 +31,8 @@ namespace AIBridge.Bridge
 
         public override void OnWorldUnload() { _run = false; }
 
-        // Вызывается из игрового потока. Нет свежей команды — управление у человека.
+        public static void SetSnapshot(StateSnapshot s) { _snap = s; }
+
         public static void Pump()
         {
             long age = (long)Main.GameUpdateCount - _commandTick;
@@ -62,11 +63,19 @@ namespace AIBridge.Bridge
                     while (_run)
                     {
                         long tick = (long)Main.GameUpdateCount;
-                        if (tick - lastSend >= 3)
+                        var s = _snap;
+                        if (s != null && tick - lastSend >= 3)
                         {
                             lastSend = tick;
                             writer.WriteLine(new JObject {
-                                ["schema_version"] = 1, ["type"] = "hello", ["tick"] = tick
+                                ["schema_version"] = 1,
+                                ["type"] = "state_lite",
+                                ["tick"] = s.Tick,
+                                ["pos_tile"] = new JArray(s.PosX, s.PosY),
+                                ["vel_tps"] = new JArray(s.VelX, s.VelY),
+                                ["hp"] = s.Hp,
+                                ["max_hp"] = s.MaxHp,
+                                ["held"] = s.Held
                             }.ToString(Formatting.None));
                         }
 

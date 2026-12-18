@@ -15,6 +15,7 @@ namespace AIBridge.Content
         {
             if (Main.myPlayer != Player.whoAmI) return;
             TcpBridge.Pump();
+            TcpBridge.SetSnapshot(StateSnapshot.Capture(Player));
         }
 
         public override void SetControls()
