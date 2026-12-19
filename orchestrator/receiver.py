@@ -1,8 +1,10 @@
-# Замкнутый контур: идём вправо, пока не пройдём 20 тайлов от старта.
+# Замкнутый контур с явным торможением.
 import json, socket
 
 HOST, PORT = "127.0.0.1", 8765
 TARGET_TILES = 20.0
+BRAKE_TILES = 2.0     # начинаем тормозить до цели
+STOP_TICKS = 45       # столько тиков шлём явный "стой"
 TIMEOUT_TICKS = 900
 
 srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -16,11 +18,11 @@ while True:
     conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
     print("Мод подключился:", addr)
     buf = b""
-    start_x = None
-    target = None
+    start_x = start_tick = brake_tick = None
     seq = 0
-    done = False
+    phase = "walk"
     last_report = -999
+    shown = set()
     try:
         while True:
             data = conn.recv(65536)
@@ -28,43 +30,56 @@ while True:
                 break
             buf += data
             while b"\n" in buf:
-                line, buf = buf.split(b"\n", 1)
-                line = line.strip()
-                if not line:
+                raw, buf = buf.split(b"\n", 1)
+                raw = raw.strip()
+                if not raw:
                     continue
                 try:
-                    msg = json.loads(line)
+                    msg = json.loads(raw)
                 except ValueError:
+                    print("НЕ JSON:", raw[:120])
                     continue
-                if msg.get("type") != "state_lite":
+
+                kind = msg.get("type")
+                if kind not in shown:
+                    shown.add(kind)
+                    print(f"Первое сообщение типа '{kind}': {raw[:160].decode('utf-8', 'replace')}")
+                if kind != "state_lite":
                     continue
 
                 tick = int(msg["tick"])
                 x, y = msg["pos_tile"]
                 if start_x is None:
-                    start_x = x
-                    target = x + TARGET_TILES
+                    start_x, start_tick = x, tick
                     print(f"Старт: x={x:.1f}, hp={msg['hp']}/{msg['max_hp']}, в руке: {msg['held']}")
-                    print(f"Цель: x={target:.1f}")
+                    print(f"Цель: {TARGET_TILES:.0f} тайлов, торможение с {TARGET_TILES - BRAKE_TILES:.0f}")
 
                 passed = x - start_x
                 if tick - last_report >= 60:
-                    print(f"  x={x:.1f}  пройдено={passed:.1f}  hp={msg['hp']}")
+                    print(f"  x={x:.1f}  пройдено={passed:.1f}  hp={msg['hp']}  фаза={phase}")
                     last_report = tick
 
-                if done:
+                if phase == "idle":
                     continue
-                if passed >= TARGET_TILES:
-                    done = True
-                    print(f"Цель достигнута: пройдено {passed:.1f} тайлов. Управление у человека.")
+
+                if phase == "walk" and (passed >= TARGET_TILES - BRAKE_TILES
+                                        or tick - start_tick > TIMEOUT_TICKS):
+                    phase = "brake"
+                    brake_tick = tick
+                    if tick - start_tick > TIMEOUT_TICKS:
+                        print(f"Таймаут: пройдено {passed:.1f}")
+                    else:
+                        print(f"Торможу на {passed:.1f} тайлах")
+
+                if phase == "brake" and tick - brake_tick > STOP_TICKS:
+                    phase = "idle"
+                    print(f"Остановился: пройдено {passed:.1f} тайлов. Управление у человека.")
                     continue
-                if tick - (target and 0 or 0) > 0 and passed < TARGET_TILES and (tick % 1) == 0:
-                    pass
-                cmd = {
-                    "schema_version": 1, "run_id": "dev-001", "seq": seq,
-                    "based_on_tick": tick, "type": "controls",
-                    "controls": 2, "aim_tile": None, "select_slot": -1,
-                }
+
+                mask = 2 if phase == "walk" else 0
+                cmd = {"schema_version": 1, "run_id": "dev-001", "seq": seq,
+                       "based_on_tick": tick, "type": "controls",
+                       "controls": mask, "aim_tile": None, "select_slot": -1}
                 seq += 1
                 conn.sendall((json.dumps(cmd) + "\n").encode("utf-8"))
     except OSError as e:
