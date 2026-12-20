@@ -200,7 +200,6 @@ TODO: определение езды на маунте не проверено,
 Замеренная база (без экипировки на скорость):
 - Серебряный меч: Melee, useStyle 1, shoot 0, useTime 20, damage 14
 - Зачарованный бумеранг: MeleeNoSpeed, useStyle 1, shoot 6, shootSpeed 10, damage 17
-- Жезл: MeleeNoSpeed, useStyle 5, channel true, shoot 947, useTime 45, damage 9
 - Булава на цепи (в логе имя «Жезл»): MeleeNoSpeed, useStyle 5, channel true,
   shoot 947, shootSpeed 11, useTime 45, damage 9, noUseGraphic true
 
@@ -263,7 +262,8 @@ TODO: определение езды на маунте не проверено,
 3. Валидация всех сообщений против `schemas/state.schema.json` — 0 ошибок формы;
    плюс семантический валидатор — 0 ошибок смысла (поперечные инварианты, которые
    JSON Schema не выражает: длины base64, попадание в viewport, монотонность tick/seq,
-   согласованность truncated, unknown-маска, уникальность слотов и id, hp ≤ max_hp).4. В состоянии нет ни одной сущности за пределами viewport (+2 тайла).
+   согласованность truncated, unknown-маска, уникальность слотов и id, hp ≤ max_hp).
+4. В состоянии нет ни одной сущности за пределами viewport (+2 тайла).
 5. В `tiles` все клетки вне viewport или ниже порога света помечены `UNKNOWN`.
 6. Команда «вправо 3 с, прыжок» исполняется, задержка < 50 мс, `controls_applied` совпадает.
 7. Обрыв связи: персонаж останавливается, лог фиксирует инцидент, реконнект проходит.
