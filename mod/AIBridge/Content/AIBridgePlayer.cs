@@ -15,6 +15,13 @@ namespace AIBridge.Content
         {
             if (Main.myPlayer != Player.whoAmI) return;
             TcpBridge.Pump();
+        }
+
+        // Снимок — в конце тика: игра уже применила эффекты покрытия,
+        // аксессуаров и баффов. В PreUpdate они ещё сброшены в дефолты.
+        public override void PostUpdate()
+        {
+            if (Main.myPlayer != Player.whoAmI) return;
             TcpBridge.SetSnapshot(StateSnapshot.Capture(Player));
         }
 
