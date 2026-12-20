@@ -164,6 +164,60 @@ v1 только то, что снимается с хуков однозначн
 Флаг на список, а не один общий: важно знать, какой именно список обрезан.
 Инвариант: список на лимите ⇒ `true`; ниже лимита ⇒ `false`.
 
+### 5.9 `body` — ощущение тела
+
+Имена проверены зондом на живой игре (logs/probe.log). Скорости в тайлах/сек,
+замедления в тайлах/сек² (пересчёт из px/тик: /16*60 и /16*3600).
+
+| Поле | Тип | Источник |
+|---|---|---|
+| `max_run_speed`, `acc_run_speed`, `move_speed` | f | одноимённые поля Player |
+| `run_accel`, `run_slowdown` | f | `runAcceleration`, `runSlowdown` |
+| `max_fall_speed` | f | `maxFallSpeed` |
+| `jump` | int | `Player.jump` — счётчик тиков, НЕ высота |
+| `jump_speed_boost`, `jump_boost`, `auto_jump` | f, bool, bool | |
+| `ice_skate`, `slippy`, `slippy2`, `sticky`, `powerrun`, `running_on_sand` | bool | |
+| `wings_logic`, `wing_time`, `wing_time_max` | int, f, int | |
+
+TODO: определение езды на маунте не проверено, в v1 отсутствует.
+Важно: флаг `slippy` может быть true при обычном трении. Истину дают числа.
+
+### 5.10 `weapon` — свойства предмета в руке
+
+| Поле | Тип | Источник |
+|---|---|---|
+| `damage_type` | string | `DamageType`, имя класса без namespace |
+| `damage`, `original_damage` | int | `damage`, `OriginalDamage` |
+| `use_time`, `use_animation`, `reuse_delay` | int | тики |
+| `use_style`, `use_turn`, `auto_reuse`, `channel` | int, bool, bool, bool | |
+| `shoot`, `shoot_speed`, `use_ammo`, `ammo`, `mana` | int, f, int, int, int | |
+| `knockback`, `crit`, `no_use_graphic` | f, int, bool | |
+| `pick`, `axe`, `hammer`, `create_tile` | int | |
+
+**Класс урона НЕ выводится из `shoot`.** Измерено: бумеранг имеет `shoot=6`,
+но класс melee. Признаки режима — совокупность `damage_type` + `use_style` + `channel`.
+
+Замеренная база (без экипировки на скорость):
+- Серебряный меч: Melee, useStyle 1, shoot 0, useTime 20, damage 14
+- Зачарованный бумеранг: MeleeNoSpeed, useStyle 1, shoot 6, shootSpeed 10, damage 17
+- Жезл: MeleeNoSpeed, useStyle 5, channel true, shoot 947, useTime 45, damage 9
+- Булава на цепи (в логе имя «Жезл»): MeleeNoSpeed, useStyle 5, channel true,
+  shoot 947, shootSpeed 11, useTime 45, damage 9, noUseGraphic true
+
+### 5.11 `use_state` — что персонаж делает сейчас
+
+| Поле | Тип | Источник |
+|---|---|---|
+| `channel` | bool | `Player.channel` — удерживает канал |
+| `item_animation` | int | `Player.itemAnimation` — тиков до конца использования |
+| `item_time` | int | `Player.itemTime` — задержка перед следующим |
+| `held_proj` | int | `Player.heldProj` — индекс снаряда в руке, -1 = нет |
+
+Зачем: свойства предмета задают, **как** им надо пользоваться, а эти поля —
+**чем занят персонаж в данный момент**. Для цепного оружия обязательно:
+держать кнопку — крутится, отпустить — летит. Без `channel` политика будет
+кликать по булаве как по мечу и не поймёт, почему не работает.
+
 ## 6. Unknown vs absent
 
 - `UNKNOWN` в тайлах = не наблюдался (темно / вне экрана).
