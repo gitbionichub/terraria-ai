@@ -1,0 +1,4 @@
+выбрано: statDefense
+Field beetleDefense : Boolean = False
+Field statDefense : DefenseStat = 14
+Field DefenseEffectiveness : MultipliableFloat = Terraria.ModLoader.MultipliableFloat

@@ -47,6 +47,15 @@ namespace AIBridge.Bridge
             }
         }
 
+        private static string Compose(StateSnapshot s)
+        {
+            string body = s.ToJson().ToString(Formatting.None);
+            string extra = AgentSnapshot.JsonText;
+            if (string.IsNullOrEmpty(extra) || extra.Length < 3) return body;
+            if (body.Length < 2 || extra[0] != '{') return body;
+            return body.Substring(0, body.Length - 1) + "," + extra.Substring(1);
+        }
+
         private static void Loop()
         {
             bool warned = false;
@@ -71,7 +80,7 @@ namespace AIBridge.Bridge
                         if (s != null && tick - lastSend >= 3)
                         {
                             lastSend = tick;
-                            writer.WriteLine(s.ToJson().ToString(Formatting.None));
+                            writer.WriteLine(Compose(s));
                         }
 
                         if (stream.DataAvailable)
@@ -93,7 +102,7 @@ namespace AIBridge.Bridge
                                 _hasCommand = true;
                             }
                         }
-                        else Thread.Sleep(2);
+                        else Thread.Sleep(10);
                     }
                 }
                 catch (Exception e)

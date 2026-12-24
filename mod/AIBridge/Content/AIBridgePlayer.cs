@@ -17,8 +17,6 @@ namespace AIBridge.Content
             TcpBridge.Pump();
         }
 
-        // Снимок — в конце тика: игра уже применила эффекты покрытия,
-        // аксессуаров и баффов. В PreUpdate они ещё сброшены в дефолты.
         public override void PostUpdate()
         {
             if (Main.myPlayer != Player.whoAmI) return;
@@ -31,6 +29,7 @@ namespace AIBridge.Content
 
             int c = Controls;
             bool jump = (c & (1 << 4)) != 0;
+            bool edge = jump && !_prevJump;
 
             Player.controlLeft    = (c & (1 << 0)) != 0;
             Player.controlRight   = (c & (1 << 1)) != 0;
@@ -40,9 +39,10 @@ namespace AIBridge.Content
             Player.controlUseTile = (c & (1 << 6)) != 0;
             Player.controlHook    = (c & (1 << 7)) != 0;
 
+            // releaseJump — взвод. На фронте нажатия ставим true, игра сама его сбросит.
             Player.controlJump = jump;
-            Player.releaseJump = !jump;
-            if (jump && !_prevJump) { Player.velocity.Y = -5.51f; Player.jump = 15; }
+            Player.releaseJump = !jump || edge;
+
             _prevJump = jump;
         }
     }
