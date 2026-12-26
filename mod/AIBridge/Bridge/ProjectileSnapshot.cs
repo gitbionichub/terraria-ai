@@ -18,7 +18,8 @@ namespace AIBridge.Bridge
         {
             public int Id, TypeId, Damage, Owner, AiStyle, Penetrate;
             public float X, Y, Vx, Vy, W, H, Dist;
-            public bool Hostile, Friendly, NoGravity, TileCollide, IsHook;
+            public bool Hostile, Friendly, TileCollide, IsHook;
+            public bool? NoGravity;
             public string Name = "";
         }
 
@@ -38,6 +39,33 @@ namespace AIBridge.Bridge
         private static PropertyInfo _locValue;
         private static bool _resolved;
         private static readonly Dictionary<int, string> _cache = new Dictionary<int, string>();
+
+        private static MemberInfo _gravity;
+        private static bool _gravityResolved;
+        private static string _gravityName = "(не найдено)";
+
+        private static object Read(MemberInfo m, object obj)
+        {
+            try {
+                if (m is FieldInfo f) return f.GetValue(obj);
+                if (m is PropertyInfo p) return p.GetValue(obj);
+            } catch { }
+            return null;
+        }
+
+        private static void ResolveGravity()
+        {
+            _gravityResolved = true;
+            foreach (var m in typeof(Projectile).GetMembers(BindingFlags.Public | BindingFlags.Instance)) {
+                if (!m.Name.ToLowerInvariant().Contains("gravity")) continue;
+                if (m is FieldInfo f && f.FieldType == typeof(bool)) {
+                    _gravity = f; _gravityName = f.Name; break;
+                }
+                if (m is PropertyInfo p && p.PropertyType == typeof(bool) && p.CanRead) {
+                    _gravity = p; _gravityName = p.Name; break;
+                }
+            }
+        }
 
         private static void Resolve()
         {
@@ -73,6 +101,7 @@ namespace AIBridge.Bridge
         public override void PostUpdate()
         {
             if (Player.whoAmI != Main.myPlayer) return;
+            if (!_gravityResolved) ResolveGravity();
 
             float px = (Player.position.X + Player.width * 0.5f) / 16f;
             float py = (Player.position.Y + Player.height * 0.5f) / 16f;
@@ -105,12 +134,15 @@ namespace AIBridge.Bridge
                 if (!mine && !(p.hostile && p.damage > 0)) continue;
                 if (cx < vx0 || cx > vx1 || cy < vy0 || cy > vy1) continue;
 
+                bool? ng = null;
+                if (_gravity != null && Read(_gravity, p) is bool gb) ng = gb;
+
                 float dx = cx - px, dy = cy - py;
                 list.Add(new Row {
                     Id = p.whoAmI, TypeId = p.type, Name = NameOf(p),
                     Damage = p.damage, Owner = p.owner,
                     Hostile = p.hostile, Friendly = p.friendly,
-                    AiStyle = p.aiStyle, NoGravity = p.noGravity,
+                    AiStyle = p.aiStyle, NoGravity = ng,
                     TileCollide = p.tileCollide, Penetrate = p.penetrate,
                     IsHook = hook,
                     X = Math.Max(0f, cx), Y = Math.Max(0f, cy),
@@ -145,7 +177,8 @@ namespace AIBridge.Bridge
                     ["size_tile"] = new JArray(r.W, r.H),
                     ["damage"] = r.Damage, ["hostile"] = r.Hostile,
                     ["friendly"] = r.Friendly, ["owner"] = r.Owner,
-                    ["ai_style"] = r.AiStyle, ["no_gravity"] = r.NoGravity,
+                    ["ai_style"] = r.AiStyle,
+                    ["no_gravity"] = r.NoGravity.HasValue ? (JToken)r.NoGravity.Value : JValue.CreateNull(),
                     ["tile_collide"] = r.TileCollide, ["penetrate"] = r.Penetrate,
                     ["is_hook"] = r.IsHook
                 });
@@ -161,6 +194,7 @@ namespace AIBridge.Bridge
             return new JObject {
                 ["projectiles"] = arr,
                 ["hooks"] = hs,
+                ["gravity_field"] = _gravityName,
                 ["truncated"] = new JObject { ["projectiles"] = Truncated }
             };
         }

@@ -1,0 +1,1400 @@
+=== Main: mouse / cursor / zoom ===
+  Field _currentWantedZoomMatrix : Matrix write=True
+  Field _lastPingMouseDownTime : Double write=True
+  Field _lastPingMousePosition : Vector2 write=True
+  Field _MouseOversCanClear : Boolean write=True
+  Field bannerMouseOver : Boolean write=True
+  Field blockMouse : Boolean write=True
+  Field cMapZoomIn : String write=True
+  Field cMapZoomOut : String write=True
+  Field cSmartCursorModeIsToggleAndNotHold : Boolean write=True
+  Property CurrentWantedZoomMatrix : Matrix write=False
+  Field cursorAlpha : Single write=True
+  Field cursorColor : Color write=True
+  Method CursorColor
+  Field cursorColorDirection : Int32 write=True
+  Field cursorOverride : Int32 write=True
+  Field cursorScale : Single write=True
+  Method DoUpdate_AnimateCursorColors
+  Method DrawCursor
+  Method DrawInterface_2_SmartCursorTargets
+  Method DrawInterface_36_Cursor
+  Method DrawPendingMouseText
+  Method DrawSmartCursor
+  Method DrawThickCursor
+  Field ForcedMinimumZoom : Single write=True
+  Field GamepadCursorAlpha : Single write=True
+  Property GamepadDisableCursorItemIcon : Boolean write=False
+  Field GamepadDisableCursorItemIconInner : Boolean write=True
+  Field GameZoomTarget : Single write=True
+  Method get_CurrentWantedZoomMatrix
+  Method get_GamepadDisableCursorItemIcon
+  Method get_MouseScreen
+  Method get_MouseTextColorReal
+  Method get_MouseWorld
+  Method get_SmartCursorIsUsed
+  Method get_SmartCursorWanted
+  Method get_ThickMouse
+  Method InSmartCursorHighlightArea
+  Field inventorySortMouseOver : Boolean write=True
+  Field InvisibleCursorForGamepad : Boolean write=True
+  Field isMouseLeftConsumedByUI : Boolean write=True
+  Field lastMouseX : Int32 write=True
+  Field lastMouseY : Int32 write=True
+  Field MinimumZoomComparerX : Single write=True
+  Field MinimumZoomComparerY : Single write=True
+  Field MouseBorderColor : Color write=True
+  Field mouseBorderColorSlider : ColorSlidersSet write=True
+  Field MouseBuildingGridAlpha : Single write=True
+  Field mouseCageFrame : Int32[] write=True
+  Field mouseCageFrameCounter : Int32[] write=True
+  Field mouseColor : Color write=True
+  Field mouseColorSlider : ColorSlidersSet write=True
+  Field mouseExit : Boolean write=True
+  Field mouseItem : Item write=True
+  Field mouseLeft : Boolean write=True
+  Field mouseLeftRelease : Boolean write=True
+  Field mouseMiddle : Boolean write=True
+  Field mouseMiddleRelease : Boolean write=True
+  Method MouseOversClear
+  Method MouseOversTryToClear
+  Field mouseReforge : Boolean write=True
+  Field mouseRight : Boolean write=True
+  Field mouseRightRelease : Boolean write=True
+  Property MouseScreen : Vector2 write=False
+  Field MouseShowBuildingGrid : Boolean write=True
+  Field mouseText : Boolean write=True
+  Method MouseText_DrawItemTooltip_GetLinesInfo
+  NestedType MouseTextCache
+  Field mouseTextColor : Byte write=True
+  Field mouseTextColorChange : Int32 write=True
+  Property MouseTextColorReal : Color write=False
+  Property MouseWorld : Vector2 write=False
+  Field mouseX : Int32 write=True
+  Field mouseXButton1 : Boolean write=True
+  Field mouseXButton1Release : Boolean write=True
+  Field mouseXButton2 : Boolean write=True
+  Field mouseXButton2Release : Boolean write=True
+  Field mouseY : Int32 write=True
+  Field SamplerStateForCursor : SamplerState write=True
+  Method SetRecommendedZoomContext
+  Property SmartCursorIsUsed : Boolean write=False
+  Field SmartCursorShowing : Boolean write=True
+  Property SmartCursorWanted : Boolean write=False
+  Field SmartCursorWanted_GamePad : Boolean write=True
+  Field SmartCursorWanted_Mouse : Boolean write=True
+  Field SmartCursorX : Int32 write=True
+  Field SmartCursorY : Int32 write=True
+  Property ThickMouse : Boolean write=False
+=== Player: grap / hook / rope ===
+  Field _blackListedTileCoordsForGrappling : HashSet`1 write=True
+  Field _quickGrappleCooldown : Int32 write=True
+  Method CanMoveForwardOnRope
+  Field cGrapple : Int32 write=True
+  Method ClearGrapplingBlacklist
+  Field controlHook : Boolean write=True
+  Method DoQueenSlimeHookTeleport
+  Method FindItemInInventoryOrOpenVoidBag
+  Method GamepadEnableGrappleCooldown
+  Method GetGrapplingForces
+  Field GoingDownWithGrapple : Boolean write=True
+  Field grapCount : Int32 write=True
+  Method GrappleMovement
+  Field grappling : Int32[] write=True
+  Method HasItemInInventoryOrOpenVoidBag
+  NestedType Hooks
+  Method IsBlacklistedForGrappling
+  Method LaunchMinecartHook
+  Method MoonLeechRope
+  Method PlaceThing_Tiles_CheckRopeUsability
+  Method QuickGrapple
+  Method QuickGrapple_GetItemToUse
+  Field releaseHook : Boolean write=True
+  Method RemoveAllGrapplingHooks
+  Field ropeCount : Int32 write=True
+  Method UpdateBlacklistedTilesForGrappling
+=== PlayerInput: mouse / cursor ===
+  Field _originalLastMouseX : Int32 write=True
+  Field _originalLastMouseY : Int32 write=True
+  Field _originalMouseX : Int32 write=True
+  Field _originalMouseY : Int32 write=True
+  Method CacheMousePositionForZoom
+  Property CursorIsBusy : Boolean write=False
+  Method get_CursorIsBusy
+  Method get_IgnoreMouseInterface
+  Property IgnoreMouseInterface : Boolean write=False
+  Method InsertExtraMouseButtonsIntoTriggerList
+  Method LockVanillaMouseScroll
+  Field MouseInfo : MouseState write=True
+  Field MouseInfoOld : MouseState write=True
+  Field MouseInModdedUI : List`1 write=True
+  Method MouseInput
+  Field MouseKeys : List`1 write=True
+  Field MouseX : Int32 write=True
+  Field MouseY : Int32 write=True
+  Field PreventCursorModeSwappingToGamepad : Boolean write=True
+  Field PreventFirstMousePositionGrab : Boolean write=True
+  Field RawMouseScale : Vector2 write=True
+  Method SetZoom_MouseInWorld
+  Method TryEnteringFastUseModeForMouseItem
+  Method UpdateMainMouse
+--- проба 1 tick=3389 ---
+  Main.mouseX = 1438
+  Main.mouseY = 611
+  Main.MouseWorld = {X:30516 Y:4338}
+  Main.MouseScreen = {X:1438 Y:611}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = True
+  Player.releaseHook = False
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1897,9,274,9) vel=(0,00,0,00)
+--- проба 2 tick=3399 ---
+  Main.mouseX = 1418
+  Main.mouseY = 605
+  Main.MouseWorld = {X:30496 Y:4329}
+  Main.MouseScreen = {X:1418 Y:605}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1897,9,274,9) vel=(0,00,0,00)
+--- проба 3 tick=3409 ---
+  Main.mouseX = 1418
+  Main.mouseY = 605
+  Main.MouseWorld = {X:30496 Y:4329}
+  Main.MouseScreen = {X:1418 Y:605}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1897,9,274,9) vel=(0,00,0,00)
+--- проба 4 tick=3419 ---
+  Main.mouseX = 1417
+  Main.mouseY = 606
+  Main.MouseWorld = {X:30495 Y:4330}
+  Main.MouseScreen = {X:1417 Y:606}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1897,9,274,9) vel=(0,00,0,00)
+--- проба 5 tick=3429 ---
+  Main.mouseX = 1413
+  Main.mouseY = 610
+  Main.MouseWorld = {X:30491 Y:4334}
+  Main.MouseScreen = {X:1413 Y:610}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1897,9,274,9) vel=(0,00,0,00)
+--- проба 6 tick=3639 ---
+  Main.mouseX = 1371
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30509 Y:4290}
+  Main.MouseScreen = {X:1371 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = True
+  Player.releaseHook = False
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[0,0,0] pos=(1901,0,272,9) vel=(7,08,-7,06)
+--- проба 7 tick=3649 ---
+  Main.mouseX = 1424
+  Main.mouseY = 627
+  Main.MouseWorld = {X:30562 Y:4296}
+  Main.MouseScreen = {X:1424 Y:627}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[0,0,0] pos=(1905,5,268,5) vel=(7,08,-7,06)
+--- проба 8 tick=3659 ---
+  Main.mouseX = 1427
+  Main.mouseY = 630
+  Main.MouseWorld = {X:30633 Y:4249}
+  Main.MouseScreen = {X:1427 Y:630}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1905,9,267,9) vel=(0,00,0,00)
+--- проба 9 tick=3669 ---
+  Main.mouseX = 1422
+  Main.mouseY = 637
+  Main.MouseWorld = {X:30628 Y:4249}
+  Main.MouseScreen = {X:1422 Y:637}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1905,9,267,9) vel=(0,00,0,00)
+--- проба 10 tick=3679 ---
+  Main.mouseX = 1389
+  Main.mouseY = 650
+  Main.MouseWorld = {X:30595 Y:4262}
+  Main.MouseScreen = {X:1389 Y:650}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1905,9,267,9) vel=(0,00,0,00)
+--- проба 11 tick=5049 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1934,2,257,6) vel=(-0,33,-9,59)
+--- проба 12 tick=5059 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1934,0,251,6) vel=(-0,33,-9,59)
+--- проба 13 tick=5069 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1933,8,245,6) vel=(-0,33,-9,59)
+--- проба 14 tick=5079 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1933,6,239,6) vel=(-0,33,-9,59)
+--- проба 15 tick=5089 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1933,4,233,6) vel=(-0,33,-9,59)
+--- проба 16 tick=5099 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1933,2,227,6) vel=(-0,33,-9,59)
+--- проба 17 tick=5109 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1933,0,221,6) vel=(-0,33,-9,59)
+--- проба 18 tick=5119 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1932,7,215,6) vel=(-0,33,-9,59)
+--- проба 19 tick=5129 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1932,5,209,6) vel=(-0,33,-9,59)
+--- проба 20 tick=5139 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1932,3,203,7) vel=(-0,33,-9,59)
+--- проба 21 tick=5149 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1932,1,197,7) vel=(-0,33,-9,59)
+--- проба 22 tick=5159 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1931,9,191,7) vel=(-0,33,-9,59)
+--- проба 23 tick=5169 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1931,7,185,7) vel=(-0,33,-9,59)
+--- проба 24 tick=5179 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1931,5,179,7) vel=(-0,33,-9,59)
+--- проба 25 tick=5189 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1931,3,173,7) vel=(-0,33,-9,59)
+--- проба 26 tick=5199 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1931,1,167,7) vel=(-0,33,-9,59)
+--- проба 27 tick=5209 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1930,9,161,7) vel=(-0,33,-9,59)
+--- проба 28 tick=5219 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1930,7,155,7) vel=(-0,33,-9,59)
+--- проба 29 tick=5229 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1930,5,149,7) vel=(-0,33,-9,59)
+--- проба 30 tick=5239 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1930,3,143,7) vel=(-0,33,-9,59)
+--- проба 31 tick=5249 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1930,1,137,7) vel=(-0,33,-9,59)
+--- проба 32 tick=5259 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1929,9,131,7) vel=(-0,33,-9,59)
+--- проба 33 tick=5269 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1929,6,125,7) vel=(-0,33,-9,59)
+--- проба 34 tick=5279 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1929,4,119,7) vel=(-0,33,-9,59)
+--- проба 35 tick=5289 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1929,2,113,8) vel=(-0,33,-9,59)
+--- проба 36 tick=5299 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1929,0,107,8) vel=(-0,33,-9,59)
+--- проба 37 tick=5309 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1928,8,101,8) vel=(-0,33,-9,59)
+--- проба 38 tick=5319 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1928,6,95,8) vel=(-0,33,-9,59)
+--- проба 39 tick=5329 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1928,4,89,8) vel=(-0,33,-9,59)
+--- проба 40 tick=5339 ---
+  Main.mouseX = 1278
+  Main.mouseY = 597
+  Main.MouseWorld = {X:30954 Y:4100}
+  Main.MouseScreen = {X:1278 Y:597}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1928,2,83,8) vel=(-0,33,-9,59)
+=== Main: mouse / cursor / zoom ===
+  Field _currentWantedZoomMatrix : Matrix write=True
+  Field _lastPingMouseDownTime : Double write=True
+  Field _lastPingMousePosition : Vector2 write=True
+  Field _MouseOversCanClear : Boolean write=True
+  Field bannerMouseOver : Boolean write=True
+  Field blockMouse : Boolean write=True
+  Field cMapZoomIn : String write=True
+  Field cMapZoomOut : String write=True
+  Field cSmartCursorModeIsToggleAndNotHold : Boolean write=True
+  Property CurrentWantedZoomMatrix : Matrix write=False
+  Field cursorAlpha : Single write=True
+  Field cursorColor : Color write=True
+  Method CursorColor
+  Field cursorColorDirection : Int32 write=True
+  Field cursorOverride : Int32 write=True
+  Field cursorScale : Single write=True
+  Method DoUpdate_AnimateCursorColors
+  Method DrawCursor
+  Method DrawInterface_2_SmartCursorTargets
+  Method DrawInterface_36_Cursor
+  Method DrawPendingMouseText
+  Method DrawSmartCursor
+  Method DrawThickCursor
+  Field ForcedMinimumZoom : Single write=True
+  Field GamepadCursorAlpha : Single write=True
+  Property GamepadDisableCursorItemIcon : Boolean write=False
+  Field GamepadDisableCursorItemIconInner : Boolean write=True
+  Field GameZoomTarget : Single write=True
+  Method get_CurrentWantedZoomMatrix
+  Method get_GamepadDisableCursorItemIcon
+  Method get_MouseScreen
+  Method get_MouseTextColorReal
+  Method get_MouseWorld
+  Method get_SmartCursorIsUsed
+  Method get_SmartCursorWanted
+  Method get_ThickMouse
+  Method InSmartCursorHighlightArea
+  Field inventorySortMouseOver : Boolean write=True
+  Field InvisibleCursorForGamepad : Boolean write=True
+  Field isMouseLeftConsumedByUI : Boolean write=True
+  Field lastMouseX : Int32 write=True
+  Field lastMouseY : Int32 write=True
+  Field MinimumZoomComparerX : Single write=True
+  Field MinimumZoomComparerY : Single write=True
+  Field MouseBorderColor : Color write=True
+  Field mouseBorderColorSlider : ColorSlidersSet write=True
+  Field MouseBuildingGridAlpha : Single write=True
+  Field mouseCageFrame : Int32[] write=True
+  Field mouseCageFrameCounter : Int32[] write=True
+  Field mouseColor : Color write=True
+  Field mouseColorSlider : ColorSlidersSet write=True
+  Field mouseExit : Boolean write=True
+  Field mouseItem : Item write=True
+  Field mouseLeft : Boolean write=True
+  Field mouseLeftRelease : Boolean write=True
+  Field mouseMiddle : Boolean write=True
+  Field mouseMiddleRelease : Boolean write=True
+  Method MouseOversClear
+  Method MouseOversTryToClear
+  Field mouseReforge : Boolean write=True
+  Field mouseRight : Boolean write=True
+  Field mouseRightRelease : Boolean write=True
+  Property MouseScreen : Vector2 write=False
+  Field MouseShowBuildingGrid : Boolean write=True
+  Field mouseText : Boolean write=True
+  Method MouseText_DrawItemTooltip_GetLinesInfo
+  NestedType MouseTextCache
+  Field mouseTextColor : Byte write=True
+  Field mouseTextColorChange : Int32 write=True
+  Property MouseTextColorReal : Color write=False
+  Property MouseWorld : Vector2 write=False
+  Field mouseX : Int32 write=True
+  Field mouseXButton1 : Boolean write=True
+  Field mouseXButton1Release : Boolean write=True
+  Field mouseXButton2 : Boolean write=True
+  Field mouseXButton2Release : Boolean write=True
+  Field mouseY : Int32 write=True
+  Field SamplerStateForCursor : SamplerState write=True
+  Method SetRecommendedZoomContext
+  Property SmartCursorIsUsed : Boolean write=False
+  Field SmartCursorShowing : Boolean write=True
+  Property SmartCursorWanted : Boolean write=False
+  Field SmartCursorWanted_GamePad : Boolean write=True
+  Field SmartCursorWanted_Mouse : Boolean write=True
+  Field SmartCursorX : Int32 write=True
+  Field SmartCursorY : Int32 write=True
+  Property ThickMouse : Boolean write=False
+=== Player: grap / hook / rope ===
+  Field _blackListedTileCoordsForGrappling : HashSet`1 write=True
+  Field _quickGrappleCooldown : Int32 write=True
+  Method CanMoveForwardOnRope
+  Field cGrapple : Int32 write=True
+  Method ClearGrapplingBlacklist
+  Field controlHook : Boolean write=True
+  Method DoQueenSlimeHookTeleport
+  Method FindItemInInventoryOrOpenVoidBag
+  Method GamepadEnableGrappleCooldown
+  Method GetGrapplingForces
+  Field GoingDownWithGrapple : Boolean write=True
+  Field grapCount : Int32 write=True
+  Method GrappleMovement
+  Field grappling : Int32[] write=True
+  Method HasItemInInventoryOrOpenVoidBag
+  NestedType Hooks
+  Method IsBlacklistedForGrappling
+  Method LaunchMinecartHook
+  Method MoonLeechRope
+  Method PlaceThing_Tiles_CheckRopeUsability
+  Method QuickGrapple
+  Method QuickGrapple_GetItemToUse
+  Field releaseHook : Boolean write=True
+  Method RemoveAllGrapplingHooks
+  Field ropeCount : Int32 write=True
+  Method UpdateBlacklistedTilesForGrappling
+=== PlayerInput: mouse / cursor ===
+  Field _originalLastMouseX : Int32 write=True
+  Field _originalLastMouseY : Int32 write=True
+  Field _originalMouseX : Int32 write=True
+  Field _originalMouseY : Int32 write=True
+  Method CacheMousePositionForZoom
+  Property CursorIsBusy : Boolean write=False
+  Method get_CursorIsBusy
+  Method get_IgnoreMouseInterface
+  Property IgnoreMouseInterface : Boolean write=False
+  Method InsertExtraMouseButtonsIntoTriggerList
+  Method LockVanillaMouseScroll
+  Field MouseInfo : MouseState write=True
+  Field MouseInfoOld : MouseState write=True
+  Field MouseInModdedUI : List`1 write=True
+  Method MouseInput
+  Field MouseKeys : List`1 write=True
+  Field MouseX : Int32 write=True
+  Field MouseY : Int32 write=True
+  Field PreventCursorModeSwappingToGamepad : Boolean write=True
+  Field PreventFirstMousePositionGrab : Boolean write=True
+  Field RawMouseScale : Vector2 write=True
+  Method SetZoom_MouseInWorld
+  Method TryEnteringFastUseModeForMouseItem
+  Method UpdateMainMouse
+--- проба 1 tick=1579 ---
+  Main.mouseX = 1422
+  Main.mouseY = 612
+  Main.MouseWorld = {X:30538 Y:4297}
+  Main.MouseScreen = {X:1422 Y:612}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = True
+  Player.releaseHook = False
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[0,0,0] pos=(1902,0,272,5) vel=(8,87,-4,62)
+--- проба 2 tick=1589 ---
+  Main.mouseX = 1427
+  Main.mouseY = 618
+  Main.MouseWorld = {X:30597 Y:4290}
+  Main.MouseScreen = {X:1427 Y:618}
+  Player.GoingDownWithGrapple = True
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1904,9,271,9) vel=(0,00,0,00)
+--- проба 3 tick=1599 ---
+  Main.mouseX = 1428
+  Main.mouseY = 624
+  Main.MouseWorld = {X:30634 Y:4300}
+  Main.MouseScreen = {X:1428 Y:624}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1904,9,271,9) vel=(0,00,0,00)
+--- проба 4 tick=1609 ---
+  Main.mouseX = 1418
+  Main.mouseY = 633
+  Main.MouseWorld = {X:30624 Y:4309}
+  Main.MouseScreen = {X:1418 Y:633}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1904,9,271,9) vel=(0,00,0,00)
+--- проба 5 tick=1619 ---
+  Main.mouseX = 1342
+  Main.mouseY = 642
+  Main.MouseWorld = {X:30548 Y:4318}
+  Main.MouseScreen = {X:1342 Y:642}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=230 aiStyle=7 ai=[2,0,0] pos=(1904,9,271,9) vel=(0,00,0,00)
+--- проба 6 tick=2249 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[5,0,0] pos=(1937,6,259,2) vel=(5,81,-7,01)
+--- проба 7 tick=2259 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1941,3,254,8) vel=(5,81,-6,91)
+--- проба 8 tick=2269 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1944,9,250,8) vel=(5,81,-5,91)
+--- проба 9 tick=2279 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1948,5,247,5) vel=(5,81,-4,91)
+--- проба 10 tick=2289 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1952,1,244,8) vel=(5,81,-3,91)
+--- проба 11 tick=2299 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1955,8,242,7) vel=(5,81,-2,91)
+--- проба 12 tick=2309 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1959,4,241,2) vel=(5,81,-1,91)
+--- проба 13 tick=2319 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1963,0,240,3) vel=(5,81,-0,91)
+--- проба 14 tick=2329 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1966,7,240,1) vel=(5,81,0,09)
+--- проба 15 tick=2339 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1970,3,240,5) vel=(5,81,1,09)
+--- проба 16 tick=2349 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1973,9,241,6) vel=(5,81,2,09)
+--- проба 17 tick=2359 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1977,6,243,2) vel=(5,81,3,09)
+--- проба 18 tick=2369 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1981,2,245,5) vel=(5,81,4,09)
+--- проба 19 tick=2379 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1984,8,248,4) vel=(5,81,5,09)
+--- проба 20 tick=2389 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1988,4,251,9) vel=(5,81,6,09)
+--- проба 21 tick=2399 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1992,1,256,1) vel=(5,81,7,09)
+--- проба 22 tick=2409 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=1 aiStyle=1 ai=[15,0,0] pos=(1995,7,260,8) vel=(5,81,8,09)
+--- проба 23 tick=2549 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1936,8,259,8) vel=(6,12,-7,39)
+--- проба 24 tick=2559 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1940,6,255,2) vel=(6,12,-7,39)
+--- проба 25 tick=2569 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1944,4,250,6) vel=(6,12,-7,39)
+--- проба 26 tick=2579 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1948,3,245,9) vel=(6,12,-7,39)
+--- проба 27 tick=2589 ---
+  Main.mouseX = 1430
+  Main.mouseY = 503
+  Main.MouseWorld = {X:31128 Y:4006}
+  Main.MouseScreen = {X:1430 Y:503}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1952,1,241,3) vel=(6,12,-7,39)
+--- проба 28 tick=2599 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1955,9,236,7) vel=(6,12,-7,39)
+--- проба 29 tick=2609 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1959,7,232,1) vel=(6,12,-7,39)
+--- проба 30 tick=2619 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1963,6,227,5) vel=(6,12,-7,39)
+--- проба 31 tick=2629 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1967,4,222,9) vel=(6,12,-7,39)
+--- проба 32 tick=2639 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1971,2,218,2) vel=(6,12,-7,39)
+--- проба 33 tick=2649 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1975,0,213,6) vel=(6,12,-7,39)
+--- проба 34 tick=2659 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1978,9,209,0) vel=(6,12,-7,39)
+--- проба 35 tick=2669 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1982,7,204,4) vel=(6,12,-7,39)
+--- проба 36 tick=2679 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1986,5,199,8) vel=(6,12,-7,39)
+--- проба 37 tick=2689 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1990,3,195,2) vel=(6,12,-7,39)
+--- проба 38 tick=2699 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1994,2,190,5) vel=(6,12,-7,39)
+--- проба 39 tick=2709 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(1998,0,185,9) vel=(6,12,-7,39)
+--- проба 40 tick=2719 ---
+  Main.mouseX = 1392
+  Main.mouseY = 548
+  Main.MouseWorld = {X:31090 Y:4051}
+  Main.MouseScreen = {X:1392 Y:548}
+  Player.GoingDownWithGrapple = False
+  Player.controlHook = False
+  Player.releaseHook = True
+  Player.grappling = [-1,0,0,0,0,0,0,0]
+  Player.grapCount = 0
+  Player.cGrapple = 0
+  Player._blackListedTileCoordsForGrappling = System.Collections.Generic.HashSet`1[Microsoft.Xna.Framework.Point]
+  Player._quickGrappleCooldown = 0
+  proj[0] type=173 aiStyle=27 ai=[0,1,0] pos=(2001,8,181,3) vel=(6,12,-7,39)
