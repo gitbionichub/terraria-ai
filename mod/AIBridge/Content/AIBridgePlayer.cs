@@ -1,3 +1,5 @@
+using System;
+using System.Reflection;
 using Terraria;
 using Terraria.ModLoader;
 using AIBridge.Bridge;
@@ -9,7 +11,10 @@ namespace AIBridge.Content
         public static int Controls;
         public static bool Override;
 
-        private bool _prevJump;
+        private bool _prevJump, _prevHook;
+        private static float _kx = 1f, _ky = 1f;
+        private static FieldInfo _piX, _piY;
+        private static bool _piResolved;
 
         public override void PreUpdate()
         {
@@ -23,13 +28,50 @@ namespace AIBridge.Content
             TcpBridge.SetSnapshot(StateSnapshot.Capture(Player));
         }
 
+        private static void ResolveInput()
+        {
+            _piResolved = true;
+            var t = typeof(Player).Assembly.GetType("Terraria.GameInput.PlayerInput");
+            const BindingFlags F = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+            _piX = t?.GetField("MouseX", F);
+            _piY = t?.GetField("MouseY", F);
+        }
+
+        private void ApplyAim()
+        {
+            int mx = Main.mouseX, my = Main.mouseY;
+            float sx = Main.screenPosition.X, sy = Main.screenPosition.Y;
+
+            // Самокалибровка зума: наблюдаем связь мировых и экранных координат.
+            if (Math.Abs(mx) > 50) {
+                float k = (Main.MouseWorld.X - sx) / mx;
+                if (k > 0.05f && k < 20f) _kx = k;
+            }
+            if (Math.Abs(my) > 50) {
+                float k = (Main.MouseWorld.Y - sy) / my;
+                if (k > 0.05f && k < 20f) _ky = k;
+            }
+
+            int nx = (int)Math.Round((TcpBridge.AimX * 16f - sx) / _kx);
+            int ny = (int)Math.Round((TcpBridge.AimY * 16f - sy) / _ky);
+            nx = Math.Max(0, Math.Min(Main.screenWidth, nx));
+            ny = Math.Max(0, Math.Min(Main.screenHeight, ny));
+
+            Main.mouseX = nx;
+            Main.mouseY = ny;
+            if (!_piResolved) ResolveInput();
+            try { _piX?.SetValue(null, nx); _piY?.SetValue(null, ny); } catch { }
+        }
+
         public override void SetControls()
         {
-            if (!Override) { _prevJump = false; return; }
+            if (!Override) { _prevJump = false; _prevHook = false; return; }
 
             int c = Controls;
             bool jump = (c & (1 << 4)) != 0;
-            bool edge = jump && !_prevJump;
+            bool jedge = jump && !_prevJump;
+            bool hook = (c & (1 << 7)) != 0 && TcpBridge.HasAim;
+            bool hedge = hook && !_prevHook;
 
             Player.controlLeft    = (c & (1 << 0)) != 0;
             Player.controlRight   = (c & (1 << 1)) != 0;
@@ -37,13 +79,18 @@ namespace AIBridge.Content
             Player.controlDown    = (c & (1 << 3)) != 0;
             Player.controlUseItem = (c & (1 << 5)) != 0;
             Player.controlUseTile = (c & (1 << 6)) != 0;
-            Player.controlHook    = (c & (1 << 7)) != 0;
 
-            // releaseJump — взвод. На фронте нажатия ставим true, игра сама его сбросит.
             Player.controlJump = jump;
-            Player.releaseJump = !jump || edge;
+            Player.releaseJump = !jump || jedge;
+
+            // releaseHook — взвод, как у прыжка. Подтверждено зондом.
+            Player.controlHook = hook;
+            Player.releaseHook = !hook || hedge;
+
+            if (TcpBridge.HasAim) ApplyAim();
 
             _prevJump = jump;
+            _prevHook = hook;
         }
     }
 }

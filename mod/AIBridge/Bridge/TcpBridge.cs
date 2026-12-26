@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
@@ -22,11 +23,15 @@ namespace AIBridge.Bridge
         private static bool _hasCommand;
         private static StateSnapshot _snap;
 
+        public static float AimX, AimY;
+        public static bool HasAim;
+
         public override void OnWorldLoad()
         {
             _mod = Mod;
             _run = true;
             _hasCommand = false;
+            HasAim = false;
             _worker = new Thread(Loop) { IsBackground = true, Name = "AIBridge" };
             _worker.Start();
         }
@@ -44,16 +49,43 @@ namespace AIBridge.Bridge
             } else {
                 AIBridgePlayer.Controls = 0;
                 AIBridgePlayer.Override = false;
+                HasAim = false;
+            }
+        }
+
+        private static void Merge(JObject target, JObject extra)
+        {
+            if (extra == null) return;
+            foreach (var p in extra.Properties().ToList()) {
+                p.Remove();
+                if (p.Name == "truncated" && p.Value is JObject et) {
+                    var tt = target["truncated"] as JObject;
+                    if (tt == null) { target.Add(p); continue; }
+                    foreach (var q in et.Properties().ToList()) {
+                        q.Remove();
+                        tt.Remove(q.Name);
+                        tt.Add(q);
+                    }
+                } else {
+                    target.Remove(p.Name);
+                    target.Add(p);
+                }
             }
         }
 
         private static string Compose(StateSnapshot s)
         {
-            string body = s.ToJson().ToString(Formatting.None);
+            var jo = s.ToJson();
+            Merge(jo, ProjectileSnapshot.Latest?.ToJson());
+            Merge(jo, PickupSnapshot.Latest?.ToJson());
+            jo["aim_active"] = HasAim;
+            if (HasAim) jo["aim_tile"] = new JArray(AimX, AimY);
+
+            string body = jo.ToString(Formatting.None);
             string extra = AgentSnapshot.JsonText;
-            if (string.IsNullOrEmpty(extra) || extra.Length < 3) return body;
-            if (body.Length < 2 || extra[0] != '{') return body;
-            return body.Substring(0, body.Length - 1) + "," + extra.Substring(1);
+            if (!string.IsNullOrEmpty(extra) && extra.Length >= 3 && extra[0] == '{' && body.Length >= 2)
+                body = body.Substring(0, body.Length - 1) + "," + extra.Substring(1);
+            return body;
         }
 
         private static void Loop()
@@ -92,12 +124,19 @@ namespace AIBridge.Bridge
                             if (type == "controls" && tick - (long)(j["based_on_tick"] ?? 0) <= 9)
                             {
                                 _controls = (int)(j["controls"] ?? 0);
+                                var aim = j["aim_tile"] as JArray;
+                                if (aim != null && aim.Count == 2) {
+                                    AimX = (float)aim[0];
+                                    AimY = (float)aim[1];
+                                    HasAim = true;
+                                } else HasAim = false;
                                 _commandTick = tick;
                                 _hasCommand = true;
                             }
                             else if (type == "release_all")
                             {
                                 _controls = 0;
+                                HasAim = false;
                                 _commandTick = tick;
                                 _hasCommand = true;
                             }
@@ -112,6 +151,7 @@ namespace AIBridge.Bridge
 
                 _hasCommand = false;
                 _controls = 0;
+                HasAim = false;
                 if (_run) Thread.Sleep(1000);
             }
         }

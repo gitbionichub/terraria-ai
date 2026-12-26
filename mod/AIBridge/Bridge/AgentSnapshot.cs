@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using Newtonsoft.Json.Linq;
 using Terraria;
@@ -12,17 +11,14 @@ namespace AIBridge.Bridge
     public class AgentSnapshot : ModPlayer
     {
         private const int Every = 12;
-        private const string ProbePath = @"D:\генерация\terraria-ai\logs\defense_probe.log";
         public static string JsonText;
 
         private int _t;
         private static bool _resolved;
-        private static bool _probed;
         private static MemberInfo[] _zones;
         private static MethodInfo _buffName;
         private static MemberInfo _underworld;
         private static MemberInfo _defense;
-        private static string _defenseName = "(не найдено)";
 
         private static object Read(MemberInfo m, object obj)
         {
@@ -37,6 +33,27 @@ namespace AIBridge.Bridge
         {
             const BindingFlags F = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static;
             return (MemberInfo)t.GetField(name, F) ?? t.GetProperty(name, F);
+        }
+
+        // Часть статов tML — не числа, а обёртки (DefenseStat и подобные).
+        // Пробуем привести, потом достать Base, потом разобрать строку.
+        private static int ReadStat(object v, out string how)
+        {
+            how = "нет";
+            if (v == null) return 0;
+            try { int r = Convert.ToInt32(v); how = "convert"; return r; } catch { }
+
+            var m = Find(v.GetType(), "Base");
+            if (m != null) {
+                var bv = Read(m, v);
+                if (bv != null) {
+                    try { int r = Convert.ToInt32(bv); how = "Base"; return r; } catch { }
+                }
+            }
+
+            string s = v.ToString() ?? "";
+            if (int.TryParse(s, out int p)) { how = "toString"; return p; }
+            return 0;
         }
 
         private static void Resolve()
@@ -55,11 +72,10 @@ namespace AIBridge.Bridge
             }
             _zones = list.ToArray();
 
-            foreach (var name in new[] { "statDefense", "Defense", "defense", "statDefenseBase" }) {
+            foreach (var name in new[] { "statDefense", "Defense", "defense" }) {
                 var m = Find(pt, name);
                 if (m == null) continue;
                 _defense = m;
-                _defenseName = name;
                 break;
             }
 
@@ -68,30 +84,10 @@ namespace AIBridge.Bridge
             _underworld = Find(typeof(Main), "UnderworldLayer");
         }
 
-        private void Probe(Player p)
-        {
-            _probed = true;
-            try {
-                var lines = new List<string> { "выбрано: " + _defenseName };
-                foreach (var m in typeof(Player).GetMembers(BindingFlags.Public | BindingFlags.Instance)) {
-                    if (!m.Name.ToLowerInvariant().Contains("defense")) continue;
-                    Type mt = m is FieldInfo f ? f.FieldType
-                            : m is PropertyInfo pr ? pr.PropertyType : null;
-                    if (mt == null) continue;
-                    object v = Read(m, p);
-                    lines.Add($"{m.MemberType} {m.Name} : {mt.Name} = {v ?? "null"}");
-                }
-                Directory.CreateDirectory(Path.GetDirectoryName(ProbePath));
-                File.WriteAllLines(ProbePath, lines);
-            }
-            catch (Exception e) { Mod.Logger.Info("PROBE defense: " + e.Message); }
-        }
-
         public override void PostUpdate()
         {
             if (Player.whoAmI != Main.myPlayer) return;
             if (!_resolved) Resolve();
-            if (!_probed) Probe(Player);
             _t++;
             if (JsonText != null && _t % Every != 0) return;
 
@@ -137,9 +133,8 @@ namespace AIBridge.Bridge
             double len = Main.dayTime ? Main.dayLength : Main.nightLength;
             double frac = len > 0 ? Main.time / len : 0;
 
-            int def = 0;
-            var dv = _defense != null ? Read(_defense, Player) : null;
-            if (dv != null) { try { def = Convert.ToInt32(dv); } catch { } }
+            string how;
+            int def = ReadStat(_defense != null ? Read(_defense, Player) : null, out how);
 
             var jo = new JObject {
                 ["mana"] = Player.statMana,
@@ -150,7 +145,7 @@ namespace AIBridge.Bridge
                 ["lava_wet"] = Player.lavaWet,
                 ["breath"] = Player.breath,
                 ["defense"] = def,
-                ["defense_source"] = _defenseName,
+                ["defense_source"] = how,
                 ["inventory"] = inv,
                 ["equipment"] = eq,
                 ["buffs"] = buffs,
