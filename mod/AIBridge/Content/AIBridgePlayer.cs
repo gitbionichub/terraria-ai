@@ -10,6 +10,10 @@ namespace AIBridge.Content
     {
         public static int Controls;
         public static bool Override;
+        public static bool HasAim;
+        public static float AimX, AimY;
+        public static int CurrentActionId = -1;
+        public static long CurrentBasedOnTick = -1;
 
         private bool _prevJump, _prevHook;
         private static float _kx = 1f, _ky = 1f;
@@ -41,8 +45,6 @@ namespace AIBridge.Content
         {
             int mx = Main.mouseX, my = Main.mouseY;
             float sx = Main.screenPosition.X, sy = Main.screenPosition.Y;
-
-            // Самокалибровка зума: наблюдаем связь мировых и экранных координат.
             if (Math.Abs(mx) > 50) {
                 float k = (Main.MouseWorld.X - sx) / mx;
                 if (k > 0.05f && k < 20f) _kx = k;
@@ -51,26 +53,31 @@ namespace AIBridge.Content
                 float k = (Main.MouseWorld.Y - sy) / my;
                 if (k > 0.05f && k < 20f) _ky = k;
             }
-
-            int nx = (int)Math.Round((TcpBridge.AimX * 16f - sx) / _kx);
-            int ny = (int)Math.Round((TcpBridge.AimY * 16f - sy) / _ky);
+            int nx = (int)Math.Round((AimX * 16f - sx) / _kx);
+            int ny = (int)Math.Round((AimY * 16f - sy) / _ky);
             nx = Math.Max(0, Math.Min(Main.screenWidth, nx));
             ny = Math.Max(0, Math.Min(Main.screenHeight, ny));
-
-            Main.mouseX = nx;
-            Main.mouseY = ny;
+            Main.mouseX = nx; Main.mouseY = ny;
             if (!_piResolved) ResolveInput();
             try { _piX?.SetValue(null, nx); _piY?.SetValue(null, ny); } catch { }
         }
 
         public override void SetControls()
         {
-            if (!Override) { _prevJump = false; _prevHook = false; return; }
+            if (Main.myPlayer != Player.whoAmI) return;
+
+            if (!Override) {
+                _prevJump = false; _prevHook = false;
+                TcpBridge.PublishApplied(new Applied(
+                    CurrentActionId, CurrentBasedOnTick, (long)Main.GameUpdateCount,
+                    0, 0, false));
+                return;
+            }
 
             int c = Controls;
             bool jump = (c & (1 << 4)) != 0;
             bool jedge = jump && !_prevJump;
-            bool hook = (c & (1 << 7)) != 0 && TcpBridge.HasAim;
+            bool hook = (c & (1 << 7)) != 0 && HasAim;
             bool hedge = hook && !_prevHook;
 
             Player.controlLeft    = (c & (1 << 0)) != 0;
@@ -79,18 +86,21 @@ namespace AIBridge.Content
             Player.controlDown    = (c & (1 << 3)) != 0;
             Player.controlUseItem = (c & (1 << 5)) != 0;
             Player.controlUseTile = (c & (1 << 6)) != 0;
-
             Player.controlJump = jump;
             Player.releaseJump = !jump || jedge;
-
-            // releaseHook — взвод, как у прыжка. Подтверждено зондом.
             Player.controlHook = hook;
             Player.releaseHook = !hook || hedge;
 
-            if (TcpBridge.HasAim) ApplyAim();
+            if (HasAim) ApplyAim();
 
             _prevJump = jump;
             _prevHook = hook;
+
+            int appliedMask = c & 0xFF;
+            if ((c & (1 << 7)) != 0 && !HasAim) appliedMask &= ~(1 << 7);
+            TcpBridge.PublishApplied(new Applied(
+                CurrentActionId, CurrentBasedOnTick, (long)Main.GameUpdateCount,
+                c, appliedMask, true));
         }
     }
 }

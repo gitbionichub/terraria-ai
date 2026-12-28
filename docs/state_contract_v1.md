@@ -2,6 +2,13 @@
 
 Статус: кандидат на заморозку. Версия: 1.
 Источник: мод `AIBridge` (tModLoader). Потребитель: `orchestrator` (Python).
+> Структура сообщения нормативно задана в `schemas/*.schema.json`.
+> Этот документ держит правила, семантику и обоснования, а не списки полей.
+>
+> НЕ реализовано в текущей сборке: run_id, seq, time_ms, world_id, player_name,
+> events, controls_applied, select_slot, биты 8–11, бит 6 TRACK,
+> heartbeat/keepalive, logs/runs/<run_id>/bridge.jsonl.
+> Это план, а не описание провода.
 
 ## 0. Принципы
 
@@ -141,9 +148,7 @@
 
 Биты `cells`: `0 SOLID`, `1 PLATFORM`, `2 LAVA`, `3 WATER`, `4 WALL`, `5 ACTUATED`,
 `6-7` резерв. Наклоны/полублоки — v2.
-- Бит `6 TRACK` — рельса вагонетки (`TileID.MinecartTrack`). Не твёрдая, поэтому
-  без отдельного бита невидима. важна как точка опоры для крюка, даже если
-  вагонетка не используется. Символ на карте: `r`.
+- Бит 6 TRACK зарезервирован под рельсу, в коде НЕ реализован. Рельса пока невидима
 
 - `mat_b64`: base64 uint8, row-major, материал клетки:
   `0` обычный, `1` лёд (скользко), `2` песок, `3` асфальт, `4` мёд.
@@ -164,7 +169,7 @@
 ### 5.6 `world`
 
 `{time_of_day: "day"|"night", time_fraction: f, biome: [...], depth: "surface"|
-"underground"|"cavern"|"underworld", weather, moon_phase, hardmode, blood_moon}`
+"underground"|"cavern"|"underworld", raining (bool), moon_phase, hardmode, blood_moon}`
 
 Биомы — из флагов `Player.Zone*`; глубина — из позиции относительно
 `worldSurface` / `rockLayer` / `UnderworldLayer`.
@@ -188,7 +193,7 @@ v1 только то, что снимается с хуков однозначн
 
 ### 5.8 `truncated`
 
-`{entities: bool, pickups: bool, projectiles: bool, events: bool}`
+{entities, objects, projectiles, pickups}. Инвариант: true ⇒ длина списка равна лимиту. Длина на лимите при false допустима.
 
 Флаг на список, а не один общий: важно знать, какой именно список обрезан.
 Инвариант: список на лимите ⇒ `true`; ниже лимита ⇒ `false`.
@@ -301,8 +306,6 @@ TODO: определение езды на маунте не проверено,
 - На `Player.grappling[]` и `grapCount` **не опираться**: в зонде они были
   пусты даже при неподвижном зацепленном крюке.
 
-Частота блока: 12 тиков (5 Гц), готовый текст кэшируется.
-
 ## 6. Unknown vs absent
 
 - `UNKNOWN` в тайлах = не наблюдался (темно / вне экрана).
@@ -312,7 +315,7 @@ TODO: определение езды на маунте не проверено,
 
 ## 7. Лимиты и порядок
 
-- `entities` ≤ 12, `pickups` ≤ 8, `projectiles` ≤ 10, `events` ≤ 16.
+- `entities` ≤ 12, `pickups` ≤ 16, `projectiles` ≤ 10, `events` ≤ 16, objects ≤ 32
 - Порядок: сначала по важности, затем по расстоянию, при равенстве — по `id`.
   Важность: `0` босс; `1` враждебный (не friendly, не town_npc, contact_damage > 0);
   `2` горожанин или мирный; `3` зверушка (contact_damage = 0).
